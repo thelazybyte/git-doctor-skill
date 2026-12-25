@@ -1,0 +1,28 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "git-doctor",
+  "version": "0.1.0",
+  "description": "Finds out why Git can't push or fetch between SHA-1 and SHA-256 repositories, and repairs it without losing work.",
+  "author": { "name": "The Lazy Byte", "email": "hello@thelazybyte.com", "url": "https://thelazybyte.com" },
+  "homepage": "https://thelazybyte.com/git-doctor/",
+  "repository": "https://github.com/thelazybyte/git-doctor-skill",
+  "license": "MIT",
+  "keywords": ["git", "sha-256", "sha-1", "object-format", "github", "github-actions", "git-3"],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Git Doctor",
+        "shortDescription": "Fix SHA-1/SHA-256 Git errors",
+        "longDescription": "When Git says that the receiving end does not support this repository's hash algorithm, one side uses SHA-1 and the other SHA-256. This skill finds out which is which, and repairs it without losing work. It also helps with GitHub Actions, submodules and getting ready for Git 3.0.",
+        "developerName": "The Lazy Byte",
+        "category": "Developer Tools",
+        "websiteURL": "https://thelazybyte.com/git-doctor/",
+        "supportURL": "https://thelazybyte.com/legal/",
+        "privacyPolicyURL": "https://thelazybyte.com/legal/",
+        "termsOfServiceURL": "https://thelazybyte.com/legal/",
+        "logo": "./assets/icon.png",
+        "composerIcon": "./assets/icon.png"
+      }
+    }
+  }
+}

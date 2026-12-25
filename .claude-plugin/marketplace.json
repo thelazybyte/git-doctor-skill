@@ -1,0 +1,6 @@
+{
+  "name": "thelazybyte",
+  "description": "Skills by The Lazy Byte",
+  "owner": { "name": "The Lazy Byte", "email": "hello@thelazybyte.com" },
+  "plugins": [{ "name": "git-doctor", "source": "./", "description": "Repairs Git repositories whose SHA-1 and SHA-256 formats don't match" }]
+}

@@ -1,0 +1,16 @@
+{
+  "name": "git-doctor",
+  "displayName": "Git Doctor",
+  "version": "0.1.0",
+  "description": "Finds out why Git can't push or fetch between SHA-1 and SHA-256 repositories, and repairs it without losing work. Also helps to get ready for Git 3.0.",
+  "author": { "name": "The Lazy Byte", "email": "hello@thelazybyte.com", "url": "https://thelazybyte.com" },
+  "homepage": "https://thelazybyte.com/git-doctor/",
+  "repository": "https://github.com/thelazybyte/git-doctor-skill",
+  "license": "MIT",
+  "keywords": ["git", "sha-256", "sha-1", "object-format", "github", "github-actions", "git-3"],
+  "icon": "./assets/icon.png",
+  "documentationUrl": "https://thelazybyte.com/blog/receiving-end-does-not-support-hash-algorithm/",
+  "supportUrl": "https://thelazybyte.com/legal/",
+  "privacyPolicyUrl": "https://thelazybyte.com/legal/",
+  "termsOfServiceUrl": "https://thelazybyte.com/legal/"
+}
