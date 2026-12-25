@@ -1,6 +1,6 @@
 ---
 name: sha256-repair
-description: Diagnoses and repairs Git repositories whose object formats don't match (SHA-1 and SHA-256). Use when git push, fetch, pull, clone, init, submodule or a GitHub Actions checkout reports "the receiving end does not support this repository's hash algorithm", "mismatched algorithms: client sha1; server sha256" (or the other way round), "attempt to reinitialize repository with different hash", or when somebody prepares for Git 3.0, which plans SHA-256 for new repositories.
+description: "Diagnoses and repairs Git repositories whose object formats don't match (SHA-1 and SHA-256). Use when git push, fetch, pull, clone, init, submodule or a GitHub Actions checkout reports 'the receiving end does not support this repository's hash algorithm', 'mismatched algorithms: client sha1; server sha256' (or the other way round), 'attempt to reinitialize repository with different hash', or when somebody prepares for Git 3.0, which plans SHA-256 for new repositories."
 license: MIT
 ---
 
