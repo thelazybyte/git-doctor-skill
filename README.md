@@ -14,7 +14,7 @@ Five skills for Claude Code, Codex and other agents that read `SKILL.md`, for wh
 
 The skills are instructions. The agent runs your own Git with them. There are two small shell scripts, no hooks and no server:
 
-- `skills/undo-and-recover/scripts/remember.sh` stores the present state of a project inside its own `.git`, under `refs/rescue/`.
+- `skills/undo-and-recover/scripts/remember.sh` stores the present state of a project inside its own `.git`, under `refs/rescue/` and `.git/rescue/`.
 - `skills/unsaved-work/scripts/overview.sh` reads the state of all projects in a folder. It changes nothing and doesn't go online.
 
 Other steps contact the servers of your projects, as `git fetch` and `ssh` always do. The skills tell the agent to ask you before it changes anything, and never to force a push, throw work away or ask for a password. Nothing is sent to us.

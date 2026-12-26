@@ -4,7 +4,8 @@
 #   remember.sh [FOLDER]
 #
 # Commits, changes and new files go into a commit of their own, under refs/rescue/. Files, branches and
-# the staged state stay as they are, and nothing is sent anywhere. Files that Git ignores aren't saved.
+# the staged state stay as they are, and nothing is sent anywhere. Files that Git ignores aren't saved,
+# except those that it knew once: going back can replace them, so they are copied to .git/rescue/.
 set -euo pipefail
 cd "${1:-.}"
 top=$(git rev-parse --show-toplevel)
@@ -22,6 +23,15 @@ git add --all
 tree=$(git write-tree)
 who=(-c user.name=rescue -c user.email=rescue@localhost -c commit.gpgsign=false)
 saved=$(git "${who[@]}" commit-tree "$tree" ${parent[@]+"${parent[@]}"} -m "How it was on $(date '+%Y-%m-%d %H:%M:%S')")
-name="refs/rescue/$(date +%Y%m%d-%H%M%S)-$$"
-git update-ref "$name" "$saved"
-echo "Saved as $name"
+stamp="$(date +%Y%m%d-%H%M%S)-$$"
+aside="$(git rev-parse --absolute-git-dir)/rescue/$stamp"
+{ git log --all --format= --name-only -z | sort -zu | git check-ignore -z --stdin || true; } |
+  while IFS= read -r -d '' file; do
+    if [ -f "$file" ] || [ -L "$file" ]; then
+      (umask 077 && mkdir -p "$aside/$(dirname "$file")")
+      cp -pP "$file" "$aside/$file"
+    fi
+  done
+git update-ref "refs/rescue/$stamp" "$saved"
+echo "Saved as refs/rescue/$stamp"
+if [ -d "$aside" ]; then echo "Files that Git ignores but knew once are copied to $aside"; fi

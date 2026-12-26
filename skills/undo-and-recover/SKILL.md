@@ -26,7 +26,7 @@ Always do this before the first command that changes something, because the undo
 bash scripts/remember.sh PROJECT-FOLDER
 ```
 
-The script is next to this file. It stores all changes and new files under `refs/rescue/` and leaves the project as it is. Files that Git ignores and other Git projects inside this one aren't in there, so never touch those. A normal push doesn't send it, only `git push --mirror` does. To go back to a saved state, see the end of this page.
+The script is next to this file. It stores all changes and new files under `refs/rescue/` and leaves the project as it is. Files that Git ignores aren't in there, except those that Git knew once: they are copied to `.git/rescue/`, because going back can replace them. Other Git projects inside this one aren't in there either. Never touch what isn't saved. A normal push doesn't send it, only `git push --mirror` does. To go back to a saved state, see the end of this page.
 
 ## 3. Take the way that fits
 
@@ -92,7 +92,7 @@ git diff --stat SAVED
 git restore --source=SAVED --staged --worktree -- .
 ```
 
-`SAVED` is the name that the script printed. The second command replaces files that changed since then, and deletes files that Git knows now but that weren't there. So save the present state first. `git update-ref -d SAVED` deletes a saved state once the person doesn't need it.
+`SAVED` is the name that the script printed. The second command replaces files that changed since then, and deletes files that Git knows now but that weren't there. So save the present state first. If the script copied ignored files, compare them with those in the project afterwards, and ask the person which ones they want. `git update-ref -d SAVED` deletes a saved state once the person doesn't need it.
 
 ## Rules
 
