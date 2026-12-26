@@ -1,19 +1,32 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "git-doctor",
-  "version": "0.1.1",
-  "description": "Finds out why Git can't push or fetch between SHA-1 and SHA-256 repositories, and repairs it without losing work.",
-  "author": { "name": "The Lazy Byte", "email": "hello@thelazybyte.com", "url": "https://thelazybyte.com" },
+  "version": "0.2.0",
+  "description": "Five skills for when Git goes wrong: get lost work back, see what isn't pushed yet, repair signing in to GitHub, fix SHA-1 and SHA-256 mismatches, and get ready for Git 3.0.",
+  "author": {
+    "name": "The Lazy Byte",
+    "email": "hello@thelazybyte.com",
+    "url": "https://thelazybyte.com"
+  },
   "homepage": "https://thelazybyte.com/git-doctor/",
   "repository": "https://github.com/thelazybyte/git-doctor-skill",
   "license": "MIT",
-  "keywords": ["git", "sha-256", "sha-1", "object-format", "github", "github-actions", "git-3"],
+  "keywords": [
+    "git",
+    "undo",
+    "recover",
+    "reflog",
+    "github",
+    "ssh",
+    "sha-256",
+    "git-3"
+  ],
   "extensions": {
     "com.openai": {
       "interface": {
         "displayName": "Git Doctor",
-        "shortDescription": "Fix SHA-1/SHA-256 Git errors",
-        "longDescription": "When Git says that the receiving end does not support this repository's hash algorithm, one side uses SHA-1 and the other SHA-256. This skill finds out which is which, and repairs it without losing work. It also helps with GitHub Actions, submodules and getting ready for Git 3.0.",
+        "shortDescription": "Help for when Git goes wrong",
+        "longDescription": "Get lost commits, branches and files back, see which projects have work that isn't pushed yet, repair signing in to GitHub, fix projects whose SHA-1 and SHA-256 formats don't match, and check a project for Git 3.0. The skills look first, ask before they change something, and never force a push.",
         "developerName": "The Lazy Byte",
         "category": "Developer Tools",
         "websiteURL": "https://thelazybyte.com/git-doctor/",

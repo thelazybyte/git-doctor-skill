@@ -1,6 +1,15 @@
 {
   "name": "thelazybyte",
   "description": "Skills by The Lazy Byte",
-  "owner": { "name": "The Lazy Byte", "email": "hello@thelazybyte.com" },
-  "plugins": [{ "name": "git-doctor", "source": "./", "description": "Repairs Git repositories whose SHA-1 and SHA-256 formats don't match" }]
+  "owner": {
+    "name": "The Lazy Byte",
+    "email": "hello@thelazybyte.com"
+  },
+  "plugins": [
+    {
+      "name": "git-doctor",
+      "source": "./",
+      "description": "Five skills for when Git goes wrong: get lost work back, see what isn't pushed yet, repair signing in to GitHub, fix SHA-1 and SHA-256 mismatches, and get ready for Git 3.0."
+    }
+  ]
 }

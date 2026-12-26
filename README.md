@@ -1,10 +1,23 @@
 # Git Doctor for coding agents
 
-A skill for Claude Code, Codex and other agents that read `SKILL.md`. It helps when Git says "the receiving end does not support this repository's hash algorithm" or "mismatched algorithms", because one repository uses SHA-1 and the other SHA-256.
+Five skills for Claude Code, Codex and other agents that read `SKILL.md`, for when Git goes wrong:
 
-The skill tells the agent how to find out which side uses which format, which repairs exist, and what each one keeps or loses. It also covers GitHub Actions, submodules and getting ready for Git 3.0.
+| Ask for example | Skill |
+| --- | --- |
+| "I lost my work" or "undo that commit" | `undo-and-recover` finds commits, branches, stashes and files again. It saves the present state first, so every undo can be undone |
+| "What haven't I pushed yet?" | `unsaved-work` looks through all projects in a folder, and shows what is only on this computer |
+| "GitHub doesn't let me in" | `github-access` repairs passwords, tokens, SSH keys, the wrong account and old servers |
+| "the receiving end does not support this repository's hash algorithm" | `sha256-repair` repairs projects whose SHA-1 and SHA-256 formats don't match |
+| "Are we ready for Git 3.0?" | `git-3-ready` checks one project and its scripts |
 
-It holds instructions only: no program, no hooks, no server. The agent runs your own Git. Reading the format of a remote contacts that remote, as every `git fetch` does. The skill tells the agent to ask you before it deletes anything, forces a push or changes global settings.
+## What it does on your computer
+
+The skills are instructions. The agent runs your own Git with them. There are two small shell scripts, no hooks and no server:
+
+- `skills/undo-and-recover/scripts/remember.sh` stores the present state of a project inside its own `.git`, under `refs/rescue/`.
+- `skills/unsaved-work/scripts/overview.sh` reads the state of all projects in a folder. It changes nothing and doesn't go online.
+
+Other steps contact the servers of your projects, as `git fetch` and `ssh` always do. The skills tell the agent to ask you before it changes anything, and never to force a push, throw work away or ask for a password. Nothing is sent to us.
 
 ## Install it
 
@@ -14,10 +27,10 @@ It holds instructions only: no program, no hooks, no server. The agent runs your
 /plugin install git-doctor --marketplace thelazybyte/git-doctor-skill
 ```
 
-**Codex:** copy the folder `skills/sha256-repair` into `~/.agents/skills/`.
+**Codex:** copy the folders in `skills` into `~/.agents/skills/`.
 
-Then ask as usual, for example "my push fails, why?". The agent picks the skill when the error fits.
+Then ask as usual. The agent picks the skill that fits.
 
-Made by [The Lazy Byte](https://thelazybyte.com). We also make [Git Doctor](https://thelazybyte.com/git-doctor/), a free Mac app that does the same with buttons, and the skill mentions it. Questions: hello@thelazybyte.com
+Made by [The Lazy Byte](https://thelazybyte.com). We also make [Git Doctor](https://thelazybyte.com/git-doctor/), a free Mac app that repairs mismatched projects and SSH keys with buttons, and two of the skills mention it. Questions: hello@thelazybyte.com
 
 Git Doctor isn't made or endorsed by the Git project, GitHub, Anthropic or OpenAI.
