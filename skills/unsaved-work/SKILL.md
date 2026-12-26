@@ -37,7 +37,7 @@ Files that Git ignores, such as `.env`, aren't in the overview. If they want to 
 - **Not committed:** show `git diff --stat` and the new files, and ask what belongs together. Never commit passwords, keys or `.env` files.
 - **Not pushed:** say which branch goes where, then `git push`. If GitHub doesn't let them in, use the skill `github-access`.
 - **On no server:** ask if they want a repository for it, and whether it should be private. Create nothing without a yes.
-- **Behind:** `git fetch`, then `git merge --ff-only @{upstream}`. That only goes forward if nothing can get lost, and stops otherwise. Skip projects with changes that aren't committed, and say so.
+- **Behind:** `git fetch`, then `git merge --ff-only --no-overwrite-ignore @{upstream}`. It only goes forward, and stops instead of overwriting changes. Leave the second option in: a plain `git pull` replaces an ignored file, such as `.env`, without a word if the new commits bring one with the same name. Skip projects with changes that aren't committed, and say so.
 
 ## Rules
 

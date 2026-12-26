@@ -1,7 +1,7 @@
 {
   "name": "git-doctor",
   "displayName": "Git Doctor",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Five skills for when Git goes wrong: get lost work back, see what isn't pushed yet, repair signing in to GitHub, fix SHA-1 and SHA-256 mismatches, and get ready for Git 3.0.",
   "author": {
     "name": "The Lazy Byte",
