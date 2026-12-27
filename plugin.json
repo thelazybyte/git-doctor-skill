@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "git-doctor",
-  "version": "0.2.2",
+  "version": "0.2.3",
   "description": "Five skills for when Git goes wrong: get lost work back, see what isn't pushed yet, repair signing in to GitHub, fix SHA-1 and SHA-256 mismatches, and get ready for Git 3.0.",
   "author": {
     "name": "The Lazy Byte",

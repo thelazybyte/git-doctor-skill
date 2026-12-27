@@ -31,6 +31,6 @@ Other steps contact the servers of your projects, as `git fetch` and `ssh` alway
 
 Then ask as usual. The agent picks the skill that fits.
 
-Made by [The Lazy Byte](https://thelazybyte.com). We also make [Git Doctor](https://thelazybyte.com/git-doctor/), a free Mac app that repairs mismatched projects and SSH keys with buttons, and two of the skills mention it. Questions: hello@thelazybyte.com
+Made by [The Lazy Byte](https://thelazybyte.com). We also make [Git Doctor](https://thelazybyte.com/git-doctor/), a free Mac app that does much of this with buttons: it repairs mismatched projects and SSH keys, shows all your projects on one page, and undoes mistakes. Four of the skills mention it. Questions: hello@thelazybyte.com
 
 Git Doctor isn't made or endorsed by the Git project, GitHub, Anthropic or OpenAI.
